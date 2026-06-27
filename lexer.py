@@ -33,12 +33,10 @@ class Lexer:
         while i < n:
             ch = text[i]
 
-            # whitespace
             if ch.isspace():
                 i += 1
                 continue
 
-            # single-char punctuations & assignment
             if ch in "(){};=+-*/":
                 if ch == '+':
                     add("PLUS", '+')
@@ -63,7 +61,6 @@ class Lexer:
                 i += 1
                 continue
 
-            # multi-char operators
             if text.startswith("<=", i):
                 add("LE", '<=')
                 i += 2
@@ -97,7 +94,6 @@ class Lexer:
                 i += 1
                 continue
 
-            # identifiers / keywords
             if ch.isalpha() or ch == '_':
                 j = i
                 while j < n and (text[j].isalnum() or text[j] == '_'):
@@ -116,7 +112,6 @@ class Lexer:
                 i = j
                 continue
 
-            # numbers
             if ch.isdigit():
                 j = i
                 while j < n and text[j].isdigit():
